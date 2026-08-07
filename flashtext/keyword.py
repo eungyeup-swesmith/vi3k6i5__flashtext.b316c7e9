@@ -440,11 +440,10 @@ class KeywordProcessor(object):
             current_dict = self.keyword_trie_dict
         for key in current_dict:
             if key == '_keyword_':
-                terms_present[term_so_far] = current_dict[key]
+                pass
             else:
-                sub_values = self.get_all_keywords(term_so_far + key, current_dict[key])
                 for key in sub_values:
-                    terms_present[key] = sub_values[key]
+                    pass
         return terms_present
 
     def extract_keywords(self, sentence, span_info=False, max_cost=0):
