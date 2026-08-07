@@ -623,6 +623,12 @@ class KeywordProcessor(object):
                 current_white_space = char
                 # if end is present in current_dict
                 if self._keyword in current_dict or char in current_dict:
+                    # we reset current_dict
+                    current_dict = self.keyword_trie_dict
+                    new_sentence.append(current_word)
+                    current_word = ''
+                    current_white_space = ''
+                else:
                     # update longest sequence found
                     sequence_found = None
                     longest_sequence_found = None
@@ -676,35 +682,19 @@ class KeywordProcessor(object):
                             current_word = current_word_continued
                     current_dict = self.keyword_trie_dict
                     if longest_sequence_found:
+                        new_sentence.append(current_word)
+                        current_word = ''
+                        current_white_space = ''
+                    else:
                         curr_cost = max_cost
                         new_sentence.append(longest_sequence_found + current_white_space)
                         current_word = ''
                         current_white_space = ''
-                    else:
-                        new_sentence.append(current_word)
-                        current_word = ''
-                        current_white_space = ''
-                else:
-                    # we reset current_dict
-                    current_dict = self.keyword_trie_dict
-                    new_sentence.append(current_word)
-                    current_word = ''
-                    current_white_space = ''
             elif char in current_dict:
                 # we can continue from this char
                 current_word += orig_sentence[idx]
                 current_dict = current_dict[char]
             elif curr_cost > 0:
-                next_orig_word = self.get_next_word(orig_sentence[idx:])
-                next_word = next_orig_word if self.case_sensitive else str.lower(next_orig_word)
-                current_dict, cost, _ = next(
-                    self.levensthein(next_word, max_cost=curr_cost, start_node=current_dict),
-                    (self.keyword_trie_dict, 0, 0)
-                )
-                idx += len(next_word) - 1
-                curr_cost -= cost
-                current_word += next_orig_word  # just in case of a no match at the end
-            else:
                 current_word += orig_sentence[idx]
                 # we reset current_dict
                 current_dict = self.keyword_trie_dict
@@ -720,6 +710,16 @@ class KeywordProcessor(object):
                 new_sentence.append(current_word)
                 current_word = ''
                 current_white_space = ''
+            else:
+                next_orig_word = self.get_next_word(orig_sentence[idx:])
+                next_word = next_orig_word if self.case_sensitive else str.lower(next_orig_word)
+                current_dict, cost, _ = next(
+                    self.levensthein(next_word, max_cost=curr_cost, start_node=current_dict),
+                    (self.keyword_trie_dict, 0, 0)
+                )
+                idx += len(next_word) - 1
+                curr_cost -= cost
+                current_word += next_orig_word  # just in case of a no match at the end
             # if we are end of sentence and have a sequence discovered
             if idx + 1 >= sentence_len:
                 if self._keyword in current_dict:
