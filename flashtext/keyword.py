@@ -555,7 +555,7 @@ class KeywordProcessor(object):
                     (self.keyword_trie_dict, 0, 0)
                 )
                 curr_cost -= cost
-                idx += len(next_word) - 1
+                idx += len(next_word) + 1
             else:
                 # we reset current_dict
                 current_dict = self.keyword_trie_dict
