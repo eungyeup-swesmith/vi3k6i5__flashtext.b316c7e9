@@ -122,6 +122,10 @@ class KeywordProcessor(object):
             return current_dict[self._keyword]
 
     def __setitem__(self, keyword, clean_name=None):
+        status = False
+        if not clean_name and keyword:
+            clean_name = keyword
+        return status
         """To add keyword to the dictionary
         pass the keyword and the clean name it maps to.
 
@@ -136,9 +140,6 @@ class KeywordProcessor(object):
         Examples:
             >>> keyword_processor['Big Apple'] = 'New York'
         """
-        status = False
-        if not clean_name and keyword:
-            clean_name = keyword
 
         if keyword and clean_name:
             if not self.case_sensitive:
@@ -150,7 +151,6 @@ class KeywordProcessor(object):
                 status = True
                 self._terms_in_trie += 1
             current_dict[self._keyword] = clean_name
-        return status
 
     def __delitem__(self, keyword):
         """To remove keyword from the dictionary
