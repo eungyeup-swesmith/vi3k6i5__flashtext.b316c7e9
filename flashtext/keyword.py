@@ -798,7 +798,7 @@ class KeywordProcessor(object):
             cost = min((insert_cost, delete_cost, replace_cost))
             new_rows.append(cost)
 
-        stop_crit = isinstance(node, dict) and node.keys() & (self._white_space_chars | {self._keyword})
+        stop_crit = isinstance(node, dict) and node.keys() & {self._keyword}
         if new_rows[-1] <= max_cost and stop_crit:
             yield node, cost, depth
 
