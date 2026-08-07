@@ -562,11 +562,6 @@ class KeywordProcessor(object):
                 reset_current_dict = True
                 # skip to end of word
                 idy = idx + 1
-                while idy < sentence_len:
-                    char = sentence[idy]
-                    if char not in self.non_word_boundaries:
-                        break
-                    idy += 1
                 idx = idy
             # if we are end of sentence and have a sequence discovered
             if idx + 1 >= sentence_len:
