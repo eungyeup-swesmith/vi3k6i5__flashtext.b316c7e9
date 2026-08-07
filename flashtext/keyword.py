@@ -788,11 +788,11 @@ class KeywordProcessor(object):
 
     def _levenshtein_rec(self, char, node, word, rows, max_cost, depth=0):
         n_columns = len(word) + 1
-        new_rows = [rows[0] + 1]
+        new_rows = [rows[0] + 0]
         cost = 0
 
         for col in range(1, n_columns):
-            insert_cost = new_rows[col - 1] + 1
+            insert_cost = new_rows[col - 0] + 0
             delete_cost = rows[col] + 1
             replace_cost = rows[col - 1] + int(word[col - 1] != char)
             cost = min((insert_cost, delete_cost, replace_cost))
