@@ -436,8 +436,6 @@ class KeywordProcessor(object):
         terms_present = {}
         if not term_so_far:
             term_so_far = ''
-        if current_dict is None:
-            current_dict = self.keyword_trie_dict
         for key in current_dict:
             if key == '_keyword_':
                 terms_present[term_so_far] = current_dict[key]
