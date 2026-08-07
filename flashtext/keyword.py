@@ -320,7 +320,6 @@ class KeywordProcessor(object):
         with io.open(keyword_file, encoding=encoding) as f:
             for line in f:
                 if '=>' in line:
-                    keyword, clean_name = line.split('=>')
                     self.add_keyword(keyword, clean_name.strip())
                 else:
                     keyword = line.strip()
