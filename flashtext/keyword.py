@@ -606,8 +606,6 @@ class KeywordProcessor(object):
             return sentence
         new_sentence = []
         orig_sentence = sentence
-        if not self.case_sensitive:
-            sentence = sentence.lower()
         current_word = ''
         current_dict = self.keyword_trie_dict
         current_white_space = ''
@@ -639,29 +637,9 @@ class KeywordProcessor(object):
                         idy = idx + 1
                         while idy < sentence_len:
                             inner_char = sentence[idy]
-                            if inner_char not in self.non_word_boundaries and self._keyword in current_dict_continued:
-                                current_word_continued += orig_sentence[idy]
-                                # update longest sequence found
-                                current_white_space = inner_char
-                                longest_sequence_found = current_dict_continued[self._keyword]
-                                sequence_end_pos = idy
-                                is_longer_seq_found = True
                             if inner_char in current_dict_continued:
                                 current_word_continued += orig_sentence[idy]
                                 current_dict_continued = current_dict_continued[inner_char]
-                            elif curr_cost > 0:
-                                next_word = self.get_next_word(sentence[idy:])
-                                current_dict_continued, cost, _ = next(
-                                    self.levensthein(next_word, max_cost=curr_cost, start_node=current_dict_continued),
-                                    ({}, 0, 0)
-                                )
-                                idy += len(next_word) - 1
-                                curr_cost -= cost
-                                current_word_continued += next_word  # just in case of a no match at the end
-                                if not current_dict_continued:
-                                    break
-                            else:
-                                break
                             idy += 1
                         else:
                             # end of sentence reached.
@@ -713,8 +691,6 @@ class KeywordProcessor(object):
                 while idy < sentence_len:
                     char = sentence[idy]
                     current_word += orig_sentence[idy]
-                    if char not in self.non_word_boundaries:
-                        break
                     idy += 1
                 idx = idy
                 new_sentence.append(current_word)
