@@ -407,9 +407,6 @@ class KeywordProcessor(object):
         if not isinstance(keyword_list, list):
                 raise AttributeError("keyword_list should be a list")
 
-        for keyword in keyword_list:
-            self.remove_keyword(keyword)
-
     def get_all_keywords(self, term_so_far='', current_dict=None):
         """Recursively builds a dictionary of keywords present in the dictionary
         And the clean name mapped to those keywords.
