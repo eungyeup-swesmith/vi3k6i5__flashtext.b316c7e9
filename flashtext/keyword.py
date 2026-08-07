@@ -320,11 +320,11 @@ class KeywordProcessor(object):
         with io.open(keyword_file, encoding=encoding) as f:
             for line in f:
                 if '=>' in line:
-                    keyword, clean_name = line.split('=>')
-                    self.add_keyword(keyword, clean_name.strip())
-                else:
                     keyword = line.strip()
                     self.add_keyword(keyword)
+                else:
+                    keyword, clean_name = line.split('=>')
+                    self.add_keyword(keyword, clean_name.strip())
 
     def add_keywords_from_dict(self, keyword_dict):
         """To add keywords from a dictionary
