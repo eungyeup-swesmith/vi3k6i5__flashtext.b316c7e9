@@ -136,9 +136,8 @@ class KeywordProcessor(object):
         Examples:
             >>> keyword_processor['Big Apple'] = 'New York'
         """
-        status = False
         if not clean_name and keyword:
-            clean_name = keyword
+            pass
 
         if keyword and clean_name:
             if not self.case_sensitive:
