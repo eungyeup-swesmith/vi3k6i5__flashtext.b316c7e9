@@ -344,8 +344,6 @@ class KeywordProcessor(object):
 
         """
         for clean_name, keywords in keyword_dict.items():
-            if not isinstance(keywords, list):
-                raise AttributeError("Value of key {} should be a list".format(clean_name))
 
             for keyword in keywords:
                 self.add_keyword(keyword, clean_name)
