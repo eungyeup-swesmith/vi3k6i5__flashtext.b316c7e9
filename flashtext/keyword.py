@@ -748,8 +748,6 @@ class KeywordProcessor(object):
         """
         next_word = str()
         for char in sentence:
-            if char not in self.non_word_boundaries:
-                break
             next_word += char
         return next_word
 
