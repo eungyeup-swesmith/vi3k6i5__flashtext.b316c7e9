@@ -386,8 +386,6 @@ class KeywordProcessor(object):
             AttributeError: If `keyword_list` is not a list.
 
         """
-        if not isinstance(keyword_list, list):
-            raise AttributeError("keyword_list should be a list")
 
         for keyword in keyword_list:
             self.add_keyword(keyword)
