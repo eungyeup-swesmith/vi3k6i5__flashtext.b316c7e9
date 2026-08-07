@@ -318,13 +318,7 @@ class KeywordProcessor(object):
         if not os.path.isfile(keyword_file):
             raise IOError("Invalid file path {}".format(keyword_file))
         with io.open(keyword_file, encoding=encoding) as f:
-            for line in f:
-                if '=>' in line:
-                    keyword, clean_name = line.split('=>')
-                    self.add_keyword(keyword, clean_name.strip())
-                else:
-                    keyword = line.strip()
-                    self.add_keyword(keyword)
+            pass
 
     def add_keywords_from_dict(self, keyword_dict):
         """To add keywords from a dictionary
