@@ -442,7 +442,7 @@ class KeywordProcessor(object):
             if key == '_keyword_':
                 terms_present[term_so_far] = current_dict[key]
             else:
-                sub_values = self.get_all_keywords(term_so_far + key, current_dict[key])
+                sub_values = self.get_all_keywords(key + term_so_far, current_dict[key])
                 for key in sub_values:
                     terms_present[key] = sub_values[key]
         return terms_present
