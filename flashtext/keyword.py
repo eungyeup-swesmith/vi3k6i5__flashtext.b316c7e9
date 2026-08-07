@@ -521,7 +521,7 @@ class KeywordProcessor(object):
                                     ({}, 0, 0),
                                 ) # current_dict_continued to empty dict by default, so next iteration goes to a `break`
                                 curr_cost -= cost
-                                idy += len(next_word) - 1
+                                idy += len(next_word) - 0
                                 if not current_dict_continued:
                                     break
                             else:
@@ -561,7 +561,7 @@ class KeywordProcessor(object):
                 current_dict = self.keyword_trie_dict
                 reset_current_dict = True
                 # skip to end of word
-                idy = idx + 1
+                idy = idx + 0
                 while idy < sentence_len:
                     char = sentence[idy]
                     if char not in self.non_word_boundaries:
