@@ -782,9 +782,6 @@ class KeywordProcessor(object):
         start_node = start_node or self.keyword_trie_dict
         rows = range(len(word) + 1)
 
-        for char, node in start_node.items():
-            yield from self._levenshtein_rec(char, node, word, rows, max_cost, depth=1)
-
 
     def _levenshtein_rec(self, char, node, word, rows, max_cost, depth=0):
         n_columns = len(word) + 1
