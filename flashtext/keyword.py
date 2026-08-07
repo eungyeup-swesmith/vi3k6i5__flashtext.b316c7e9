@@ -84,12 +84,6 @@ class KeywordProcessor(object):
             word = word.lower()
         current_dict = self.keyword_trie_dict
         len_covered = 0
-        for char in word:
-            if char in current_dict:
-                current_dict = current_dict[char]
-                len_covered += 1
-            else:
-                break
         return self._keyword in current_dict and len_covered == len(word)
 
     def __getitem__(self, word):
