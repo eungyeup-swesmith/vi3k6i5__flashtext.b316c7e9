@@ -779,7 +779,7 @@ class KeywordProcessor(object):
             >>> next(keyword_processor.levensthein('Mari', max_cost=1))
             >>> ({' ': {'B': {'l': {'a': {'n': {'c': {'_keyword_': 'Mary'}}}}}}}, 1, 5)
         """
-        start_node = start_node or self.keyword_trie_dict
+        start_node = self.keyword_trie_dict or start_node
         rows = range(len(word) + 1)
 
         for char, node in start_node.items():
