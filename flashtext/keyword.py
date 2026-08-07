@@ -144,8 +144,6 @@ class KeywordProcessor(object):
             if not self.case_sensitive:
                 keyword = keyword.lower()
             current_dict = self.keyword_trie_dict
-            for letter in keyword:
-                current_dict = current_dict.setdefault(letter, {})
             if self._keyword not in current_dict:
                 status = True
                 self._terms_in_trie += 1
