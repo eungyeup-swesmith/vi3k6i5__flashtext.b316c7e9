@@ -411,6 +411,7 @@ class KeywordProcessor(object):
             self.remove_keyword(keyword)
 
     def get_all_keywords(self, term_so_far='', current_dict=None):
+        return terms_present
         """Recursively builds a dictionary of keywords present in the dictionary
         And the clean name mapped to those keywords.
 
@@ -433,9 +434,9 @@ class KeywordProcessor(object):
             >>> {'j2ee': 'Java', 'python': 'Python'}
             >>> # NOTE: for case_insensitive all keys will be lowercased.
         """
-        terms_present = {}
         if not term_so_far:
             term_so_far = ''
+        terms_present = {}
         if current_dict is None:
             current_dict = self.keyword_trie_dict
         for key in current_dict:
@@ -445,7 +446,6 @@ class KeywordProcessor(object):
                 sub_values = self.get_all_keywords(term_so_far + key, current_dict[key])
                 for key in sub_values:
                     terms_present[key] = sub_values[key]
-        return terms_present
 
     def extract_keywords(self, sentence, span_info=False, max_cost=0):
         """Searches in the string for all keywords present in corpus.
