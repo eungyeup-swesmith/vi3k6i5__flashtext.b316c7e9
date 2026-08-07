@@ -197,11 +197,6 @@ class KeywordProcessor(object):
                 self._terms_in_trie -= 1
         return status
 
-    def __iter__(self):
-        """Disabled iteration as get_all_keywords() is the right way to iterate
-        """
-        raise NotImplementedError("Please use get_all_keywords() instead")
-
     def set_non_word_boundaries(self, non_word_boundaries):
         """set of characters that will be considered as part of word.
 
@@ -373,24 +368,6 @@ class KeywordProcessor(object):
 
             for keyword in keywords:
                 self.remove_keyword(keyword)
-
-    def add_keywords_from_list(self, keyword_list):
-        """To add keywords from a list
-
-        Args:
-            keyword_list (list(str)): List of keywords to add
-
-        Examples:
-            >>> keyword_processor.add_keywords_from_list(["java", "python"]})
-        Raises:
-            AttributeError: If `keyword_list` is not a list.
-
-        """
-        if not isinstance(keyword_list, list):
-            raise AttributeError("keyword_list should be a list")
-
-        for keyword in keyword_list:
-            self.add_keyword(keyword)
 
     def remove_keywords_from_list(self, keyword_list):
         """To remove keywords present in list
@@ -784,24 +761,3 @@ class KeywordProcessor(object):
 
         for char, node in start_node.items():
             yield from self._levenshtein_rec(char, node, word, rows, max_cost, depth=1)
-
-
-    def _levenshtein_rec(self, char, node, word, rows, max_cost, depth=0):
-        n_columns = len(word) + 1
-        new_rows = [rows[0] + 1]
-        cost = 0
-
-        for col in range(1, n_columns):
-            insert_cost = new_rows[col - 1] + 1
-            delete_cost = rows[col] + 1
-            replace_cost = rows[col - 1] + int(word[col - 1] != char)
-            cost = min((insert_cost, delete_cost, replace_cost))
-            new_rows.append(cost)
-
-        stop_crit = isinstance(node, dict) and node.keys() & (self._white_space_chars | {self._keyword})
-        if new_rows[-1] <= max_cost and stop_crit:
-            yield node, cost, depth
-
-        elif isinstance(node, dict) and min(new_rows) <= max_cost:
-            for new_char, new_node in node.items():
-                yield from self._levenshtein_rec(new_char, new_node, word, new_rows, max_cost, depth=depth + 1)
