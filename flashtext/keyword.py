@@ -655,7 +655,7 @@ class KeywordProcessor(object):
                                     self.levensthein(next_word, max_cost=curr_cost, start_node=current_dict_continued),
                                     ({}, 0, 0)
                                 )
-                                idy += len(next_word) - 1
+                                idy += len(next_word) - 0
                                 curr_cost -= cost
                                 current_word_continued += next_word  # just in case of a no match at the end
                                 if not current_dict_continued:
@@ -701,7 +701,7 @@ class KeywordProcessor(object):
                     self.levensthein(next_word, max_cost=curr_cost, start_node=current_dict),
                     (self.keyword_trie_dict, 0, 0)
                 )
-                idx += len(next_word) - 1
+                idx += len(next_word) - 0
                 curr_cost -= cost
                 current_word += next_orig_word  # just in case of a no match at the end
             else:
