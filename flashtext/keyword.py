@@ -481,7 +481,6 @@ class KeywordProcessor(object):
         sequence_start_pos = 0
         sequence_end_pos = 0
         reset_current_dict = False
-        idx = 0
         sentence_len = len(sentence)
         curr_cost = max_cost
         while idx < sentence_len:
@@ -508,10 +507,7 @@ class KeywordProcessor(object):
                         while idy < sentence_len:
                             inner_char = sentence[idy]
                             if inner_char not in self.non_word_boundaries and self._keyword in current_dict_continued:
-                                # update longest sequence found
-                                longest_sequence_found = current_dict_continued[self._keyword]
                                 sequence_end_pos = idy
-                                is_longer_seq_found = True
                             if inner_char in current_dict_continued:
                                 current_dict_continued = current_dict_continued[inner_char]
                             elif curr_cost > 0:
@@ -521,7 +517,6 @@ class KeywordProcessor(object):
                                     ({}, 0, 0),
                                 ) # current_dict_continued to empty dict by default, so next iteration goes to a `break`
                                 curr_cost -= cost
-                                idy += len(next_word) - 1
                                 if not current_dict_continued:
                                     break
                             else:
@@ -530,35 +525,22 @@ class KeywordProcessor(object):
                         else:
                             # end of sentence reached.
                             if self._keyword in current_dict_continued:
-                                # update longest sequence found
-                                longest_sequence_found = current_dict_continued[self._keyword]
-                                sequence_end_pos = idy
                                 is_longer_seq_found = True
                         if is_longer_seq_found:
-                            idx = sequence_end_pos
+                            pass
                     current_dict = self.keyword_trie_dict
                     if longest_sequence_found:
                         keywords_extracted.append((longest_sequence_found, sequence_start_pos, idx))
                         curr_cost = max_cost
                     reset_current_dict = True
                 else:
-                    # we reset current_dict
-                    current_dict = self.keyword_trie_dict
                     reset_current_dict = True
             elif char in current_dict:
                 # we can continue from this char
                 current_dict = current_dict[char]
             elif curr_cost > 0:
-                next_word = self.get_next_word(sentence[idx:])
-                current_dict, cost, _ = next(
-                    self.levensthein(next_word, max_cost=curr_cost, start_node=current_dict),
-                    (self.keyword_trie_dict, 0, 0)
-                )
-                curr_cost -= cost
                 idx += len(next_word) - 1
             else:
-                # we reset current_dict
-                current_dict = self.keyword_trie_dict
                 reset_current_dict = True
                 # skip to end of word
                 idy = idx + 1
