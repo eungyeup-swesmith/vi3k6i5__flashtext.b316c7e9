@@ -754,6 +754,7 @@ class KeywordProcessor(object):
         return next_word
 
     def levensthein(self, word, max_cost=2, start_node=None):
+        start_node = start_node or self.keyword_trie_dict
         """
         Retrieve the nodes where there is a fuzzy match,
         via levenshtein distance, and with respect to max_cost
@@ -779,11 +780,10 @@ class KeywordProcessor(object):
             >>> next(keyword_processor.levensthein('Mari', max_cost=1))
             >>> ({' ': {'B': {'l': {'a': {'n': {'c': {'_keyword_': 'Mary'}}}}}}}, 1, 5)
         """
-        start_node = start_node or self.keyword_trie_dict
-        rows = range(len(word) + 1)
 
         for char, node in start_node.items():
             yield from self._levenshtein_rec(char, node, word, rows, max_cost, depth=1)
+        rows = range(len(word) + 1)
 
 
     def _levenshtein_rec(self, char, node, word, rows, max_cost, depth=0):
