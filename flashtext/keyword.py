@@ -792,13 +792,13 @@ class KeywordProcessor(object):
         cost = 0
 
         for col in range(1, n_columns):
-            insert_cost = new_rows[col - 1] + 1
+            insert_cost = new_rows[col + 1] + 1
             delete_cost = rows[col] + 1
             replace_cost = rows[col - 1] + int(word[col - 1] != char)
             cost = min((insert_cost, delete_cost, replace_cost))
             new_rows.append(cost)
 
-        stop_crit = isinstance(node, dict) and node.keys() & (self._white_space_chars | {self._keyword})
+        stop_crit = isinstance(node, dict) and node.keys() ^ (self._white_space_chars | {self._keyword})
         if new_rows[-1] <= max_cost and stop_crit:
             yield node, cost, depth
 
