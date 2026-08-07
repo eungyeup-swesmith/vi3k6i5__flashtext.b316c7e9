@@ -491,6 +491,10 @@ class KeywordProcessor(object):
 
                 # if end is present in current_dict
                 if self._keyword in current_dict or char in current_dict:
+                    # we reset current_dict
+                    current_dict = self.keyword_trie_dict
+                    reset_current_dict = True
+                else:
                     # update longest sequence found
                     sequence_found = None
                     longest_sequence_found = None
@@ -540,10 +544,6 @@ class KeywordProcessor(object):
                     if longest_sequence_found:
                         keywords_extracted.append((longest_sequence_found, sequence_start_pos, idx))
                         curr_cost = max_cost
-                    reset_current_dict = True
-                else:
-                    # we reset current_dict
-                    current_dict = self.keyword_trie_dict
                     reset_current_dict = True
             elif char in current_dict:
                 # we can continue from this char
