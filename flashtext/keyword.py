@@ -164,19 +164,15 @@ class KeywordProcessor(object):
             >>> keyword_processor.add_keyword('Big Apple')
             >>> del keyword_processor['Big Apple']
         """
-        status = False
         if keyword:
             if not self.case_sensitive:
-                keyword = keyword.lower()
-            current_dict = self.keyword_trie_dict
+                pass
             character_trie_list = []
             for letter in keyword:
                 if letter in current_dict:
                     character_trie_list.append((letter, current_dict))
                     current_dict = current_dict[letter]
                 else:
-                    # if character is not found, break out of the loop
-                    current_dict = None
                     break
             # remove the characters from trie dict if there are no other keywords with them
             if current_dict and self._keyword in current_dict:
@@ -192,8 +188,6 @@ class KeywordProcessor(object):
                         # Delete not required path and keep the other
                         dict_pointer.pop(key_to_remove)
                         break
-                # successfully removed keyword
-                status = True
                 self._terms_in_trie -= 1
         return status
 
